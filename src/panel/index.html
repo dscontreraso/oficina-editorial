@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oficina editorial · LinkedIn</title>
+<style>
+  :root { --tinta:#0E1A2B; --papel:#F4F1EA; --berm:#E4572E; --pizarra:#3D5A80; --niebla:#8A94A6; --salvia:#2A9D8F; --linea:#D9D4C7; --blanco:#FFFDF9; --ambar:#E0A526; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--papel); color:var(--tinta); font:15px/1.5 'Segoe UI', Inter, Helvetica, Arial, sans-serif; }
+  h1,h2,h3 { font-family: Georgia, 'Source Serif 4', serif; margin:0; }
+  h2 { margin-bottom:14px; } h3 { margin:22px 0 8px; font-size:18px; }
+  header { background:var(--tinta); color:var(--papel); padding:14px 24px; display:flex; align-items:center; gap:20px; flex-wrap:wrap; position:sticky; top:0; z-index:5; }
+  header h1 { font-size:19px; display:flex; align-items:center; gap:10px; }
+  header h1::before { content:''; width:14px; height:14px; background:var(--berm); display:inline-block; }
+  nav { display:flex; gap:2px; flex-wrap:wrap; }
+  nav button { background:none; border:0; color:var(--niebla); font:inherit; padding:8px 12px; cursor:pointer; border-bottom:2px solid transparent; }
+  nav button.on { color:var(--papel); border-color:var(--berm); }
+  .modo { margin-left:auto; font-size:12px; letter-spacing:.08em; text-transform:uppercase; padding:5px 10px; border:1px solid var(--niebla); border-radius:3px; }
+  .modo.real { border-color:var(--berm); color:var(--berm); }
+  main { max-width:1280px; margin:0 auto; padding:22px 24px 80px; }
+  .barra { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:16px; }
+  select, input, textarea, button { font:inherit; }
+  select, input[type=text], input[type=number], input[type=datetime-local], input[type=url], textarea { border:1px solid var(--linea); background:var(--blanco); padding:7px 9px; border-radius:3px; color:var(--tinta); max-width:100%; }
+  textarea { width:100%; min-height:120px; resize:vertical; }
+  .btn { border:1px solid var(--tinta); background:var(--blanco); color:var(--tinta); padding:8px 14px; border-radius:3px; cursor:pointer; text-decoration:none; display:inline-block; }
+  .btn:hover { background:var(--linea); }
+  .btn.pri { background:var(--tinta); color:var(--papel); } .btn.pri:hover { background:#24344c; }
+  .btn.ok { background:var(--salvia); border-color:var(--salvia); color:#fff; font-weight:600; }
+  .btn.no { border-color:var(--berm); color:var(--berm); }
+  .btn.peq { padding:3px 9px; font-size:13px; }
+  .btn:disabled { opacity:.45; cursor:not-allowed; }
+  .chips { display:flex; gap:6px; flex-wrap:wrap; }
+  .chip { border:1px solid var(--linea); background:var(--blanco); border-radius:20px; padding:4px 12px; cursor:pointer; font-size:13px; }
+  .chip.on { background:var(--tinta); color:var(--papel); border-color:var(--tinta); }
+  .pieza { background:var(--blanco); border:1px solid var(--linea); border-radius:4px; margin-bottom:22px; display:grid; grid-template-columns:minmax(300px,420px) 1fr; scroll-margin-top:80px; }
+  @media (max-width:900px){ .pieza { grid-template-columns:1fr; } }
+  .previa { padding:18px; border-right:1px solid var(--linea); background:#ECE8DE; }
+  .tarjeta { background:#fff; border:1px solid var(--linea); border-radius:8px; overflow:hidden; font-size:14px; }
+  .tarjeta .cab { display:flex; gap:10px; align-items:center; padding:10px 12px; }
+  .avatar { width:36px; height:36px; border-radius:50%; background:var(--tinta); flex:none; }
+  .tarjeta .txt { padding:0 12px 10px; white-space:pre-wrap; overflow-wrap:anywhere; max-height:340px; overflow:auto; }
+  .tarjeta .tags { color:#0A66C2; }
+  .tarjeta img, .tarjeta video { width:100%; display:block; background:#000; }
+  .carr { position:relative; }
+  .carr button { position:absolute; top:50%; transform:translateY(-50%); background:rgba(14,26,43,.75); color:#fff; border:0; width:32px; height:32px; border-radius:50%; cursor:pointer; }
+  .carr .ant { left:8px; } .carr .sig { right:8px; }
+  .carr .cnt { position:absolute; right:10px; top:10px; background:rgba(14,26,43,.75); color:#fff; font-size:12px; padding:2px 8px; border-radius:10px; }
+  .ficha { padding:18px 22px; min-width:0; }
+  .meta { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:8px; font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--pizarra); }
+  .estado { padding:3px 9px; border-radius:3px; background:var(--linea); color:var(--tinta); font-weight:600; }
+  .estado.pendiente_aprobacion { background:#FBE7B0; } .estado.aprobada { background:#CDEBE6; } .estado.verificada,.estado.publicada { background:var(--salvia); color:#fff; }
+  .estado.qa_fallida,.estado.fallida,.estado.vencida { background:var(--berm); color:#fff; } .estado.rechazada { background:#ddd; color:#666; }
+  .ficha h3 { font-size:21px; margin:4px 0 10px; }
+  dl { display:grid; grid-template-columns:130px 1fr; gap:4px 12px; margin:10px 0; font-size:13.5px; }
+  dt { color:var(--niebla); } dd { margin:0; overflow-wrap:anywhere; }
+  .qa { border-left:3px solid var(--berm); background:#FCEDE8; padding:8px 12px; margin:10px 0; font-size:13.5px; }
+  .qa.adv { border-color:var(--ambar); background:#FDF5DD; }
+  .qa ul { margin:4px 0 0; padding-left:18px; }
+  .acciones { display:flex; gap:8px; flex-wrap:wrap; margin-top:14px; align-items:center; }
+  details { margin-top:10px; } summary { cursor:pointer; color:var(--pizarra); }
+  label.c, .edit label { display:block; font-size:12px; color:var(--niebla); margin:12px 0 4px; text-transform:uppercase; letter-spacing:.05em; }
+  .alerta { background:var(--blanco); border:1px solid var(--linea); border-left:3px solid var(--pizarra); padding:8px 12px; margin-bottom:6px; font-size:13.5px; }
+  .alerta.error { border-left-color:var(--berm); } .alerta.warn { border-left-color:var(--ambar); }
+  table { border-collapse:collapse; width:100%; background:var(--blanco); margin:8px 0 18px; font-size:14px; }
+  th, td { border-bottom:1px solid var(--linea); padding:7px 10px; text-align:right; } th:first-child, td:first-child { text-align:left; }
+  th { font-size:12px; text-transform:uppercase; letter-spacing:.05em; color:var(--niebla); font-weight:600; }
+  .tabla { overflow-x:auto; }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:12px; margin-bottom:20px; }
+  .kpi { background:var(--blanco); border:1px solid var(--linea); padding:14px 16px; } .kpi b { font:700 28px Georgia, serif; display:block; } .kpi span { color:var(--niebla); font-size:12px; text-transform:uppercase; letter-spacing:.05em; }
+  .vacio { padding:50px 20px; text-align:center; color:var(--niebla); background:var(--blanco); border:1px dashed var(--linea); }
+  .nota { color:var(--niebla); font-size:13px; }
+  pre { white-space:pre-wrap; background:var(--blanco); border:1px solid var(--linea); padding:14px; font-size:13px; }
+  .oculto { display:none !important; }
+  .lam { border-left:3px solid var(--linea); padding:2px 0 6px 12px; margin:8px 0; }
+  .lam > b { font-size:12px; text-transform:uppercase; letter-spacing:.05em; color:var(--pizarra); }
+  .modal { position:fixed; inset:0; background:rgba(14,26,43,.55); display:flex; align-items:center; justify-content:center; z-index:50; padding:16px; }
+  .caja { background:var(--blanco); border-top:4px solid var(--berm); border-radius:4px; padding:22px 24px; max-width:520px; width:100%; }
+  .caja h3 { font-size:20px; margin:0 0 10px; } .caja p { white-space:pre-wrap; margin:0 0 14px; }
+  .caja textarea { min-height:90px; margin-bottom:14px; }
+  .toast { position:fixed; right:20px; bottom:20px; z-index:60; background:var(--tinta); color:var(--papel); padding:12px 16px; border-radius:4px; max-width:420px; cursor:pointer; box-shadow:0 4px 16px rgba(0,0,0,.25); }
+  .toast.error { background:var(--berm); }
+  .credito { text-align:center; color:var(--niebla); font-size:13px; padding:18px 16px 28px; border-top:1px solid var(--linea); }
+  .credito a { color:var(--pizarra); }
+  /* Calendario */
+  .cal { display:grid; grid-template-columns:repeat(7, minmax(0,1fr)); gap:6px; margin-bottom:22px; }
+  @media (max-width:900px){ .cal { grid-template-columns:repeat(2, minmax(0,1fr)); } }
+  .dia { background:var(--blanco); border:1px solid var(--linea); border-radius:3px; padding:6px 8px; min-height:92px; font-size:13px; }
+  .dia.hoy { border-color:var(--berm); }
+  .dia > b { display:block; font-size:12px; text-transform:uppercase; letter-spacing:.04em; color:var(--pizarra); margin-bottom:4px; }
+  .slot { display:block; width:100%; text-align:left; border:0; border-left:3px solid var(--linea); background:#F7F4EE; padding:3px 6px; margin-bottom:4px; cursor:pointer; font-size:12.5px; line-height:1.3; border-radius:2px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .slot.pendiente_aprobacion { border-color:var(--ambar); } .slot.aprobada { border-color:var(--salvia); } .slot.qa_fallida,.slot.fallida,.slot.vencida { border-color:var(--berm); }
+  .slot.verificada,.slot.publicada { border-color:var(--pizarra); opacity:.75; }
+  /* Formularios de creación */
+  .panel { background:var(--blanco); border:1px solid var(--linea); border-radius:4px; padding:18px 22px; margin-bottom:20px; }
+  .rejilla { display:grid; grid-template-columns:1fr 1fr; gap:0 18px; } @media (max-width:800px){ .rejilla { grid-template-columns:1fr; } }
+  .archivo { display:grid; grid-template-columns:96px 1fr auto; gap:12px; align-items:start; border:1px solid var(--linea); border-radius:3px; padding:8px; margin:8px 0; background:#FAF8F3; }
+  .archivo img, .archivo video { width:96px; height:96px; object-fit:cover; background:#000; border-radius:2px; }
+  .pedido { border:1px solid var(--linea); border-left:3px solid var(--pizarra); border-radius:3px; padding:6px 14px 12px; margin:10px 0; background:#FAF8F3; }
+  .cont { font-size:12px; color:var(--niebla); text-align:right; } .cont.mal { color:var(--berm); font-weight:600; }
+  .barraP { height:6px; background:var(--linea); border-radius:3px; overflow:hidden; margin-top:6px; } .barraP i { display:block; height:100%; background:var(--salvia); width:0; }
+  .grafica { background:var(--blanco); border:1px solid var(--linea); padding:12px; margin-bottom:18px; }
+  .grafica svg { width:100%; height:auto; display:block; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Oficina editorial · LinkedIn</h1>
+  <nav>
+    <button data-tab="publicaciones" class="on">Publicaciones</button>
+    <button data-tab="nueva">Nueva publicación</button>
+    <button data-tab="analitica">Analítica</button>
+    <button data-tab="sistema">Sistema</button>
+  </nav>
+  <span id="modo" class="modo"></span>
+</header>
+<main>
+  <section id="publicaciones">
+    <div id="alertas"></div>
+    <div id="encargos"></div>
+    <h2>Calendario de las próximas dos semanas</h2>
+    <div class="cal" id="cal"></div>
+    <div id="sinFecha"></div>
+    <div class="barra">
+      <div class="chips" id="vistas">
+        <span class="chip on" data-vista="proximas">Por publicar y en revisión</span>
+        <span class="chip" data-vista="publicadas">Publicadas</span>
+        <span class="chip" data-vista="todas">Todas</span>
+      </div>
+      <div class="chips" id="fEstado"></div>
+      <span style="flex:1"></span>
+      <button class="btn" data-ir="nueva">+ Nueva publicación</button>
+    </div>
+    <div id="piezas"></div>
+  </section>
+
+  <section id="nueva" class="oculto">
+    <h2>Nueva publicación para LinkedIn</h2>
+    <div class="chips" style="margin-bottom:16px">
+      <span class="chip on" data-modo="manual">Escribirla yo (texto, imágenes, GIF o video)</span>
+      <span class="chip" data-modo="claude">Pedírsela a Claude</span>
+    </div>
+
+    <div id="fManual" class="panel">
+      <label class="c" for="mTexto">Texto de la publicación</label>
+      <textarea id="mTexto" style="min-height:200px" placeholder="Escribe aquí el texto tal como quieres que aparezca en LinkedIn."></textarea>
+      <div class="cont" id="mCont"></div>
+      <div class="rejilla">
+        <div><label class="c" for="mTags">Hashtags (separados por espacio, sin #)</label><input type="text" id="mTags" style="width:100%" placeholder="TransformacionDigital Colombia"></div>
+        <div><label class="c" for="mPilar">Pilar temático</label><select id="mPilar" style="width:100%"></select></div>
+      </div>
+      <label class="c">Imágenes, GIF o video (opcional)</label>
+      <p class="nota" style="margin:0 0 6px">LinkedIn acepta: imágenes JPG o PNG y GIF animados (de 1 a 20 por publicación; GIF hasta 250 cuadros), o un solo video MP4 de 3 segundos a 30 minutos y hasta 500 MB. Un video no se combina con imágenes.</p>
+      <input type="file" id="mArchivos" multiple accept=".jpg,.jpeg,.png,.gif,.mp4,image/jpeg,image/png,image/gif,video/mp4">
+      <div id="mLista"></div>
+      <label class="c" for="mFuentes">Fuentes (opcional, una por línea: título y enlace)</label>
+      <textarea id="mFuentes" style="min-height:60px" placeholder="DANE, TIC empresas 2024 https://www.dane.gov.co/..."></textarea>
+      <div class="rejilla">
+        <div><label class="c" for="mFecha">Fecha y hora de publicación</label><input type="datetime-local" id="mFecha"></div>
+        <div><label class="c" for="mTitulo">Nombre interno (opcional)</label><input type="text" id="mTitulo" style="width:100%" placeholder="Si lo dejas vacío, se usa la primera línea"></div>
+      </div>
+      <div class="acciones"><button class="btn pri" id="mCrear">Crear y enviar a revisión</button><span class="nota">Nada se publica hasta que la apruebes en «Publicaciones».</span></div>
+    </div>
+
+    <div id="fClaude" class="panel oculto">
+      <p id="cSinClave" class="qa oculto"></p>
+      <p class="nota" style="margin-top:0">Claude investiga el tema en fuentes verificables, redacta la pieza con sus fuentes y, si lo pides, diseña la imagen con tu identidad de marca. Cada pieza llega a «Publicaciones» para que la revises y apruebes. Puedes planear varias a la vez, cada una a su hora.</p>
+      <div id="cPedidos"></div>
+      <div class="acciones">
+        <button class="btn" id="cOtra">+ Planear otra publicación</button>
+        <span style="flex:1"></span>
+        <button class="btn pri" id="cPedir">Pedir a Claude</button>
+      </div>
+      <p class="nota">Cada pieza consume créditos de la API de Claude (investigación web y redacción).</p>
+    </div>
+  </section>
+
+  <section id="analitica" class="oculto"></section>
+  <section id="sistema" class="oculto"></section>
+</main>
+<footer class="credito">Oficina editorial · Desarrollado por <b>Daniel Contreras</b> · <a href="mailto:dscontreraso@unal.edu.co">dscontreraso@unal.edu.co</a></footer>
+<script>
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+const api = async (url, body) => {
+  const r = await fetch(url, body === undefined ? {} : { method:'POST', headers:{ 'Content-Type':'application/json', 'X-Oficina':'1' }, body: JSON.stringify(body) });
+  const j = await r.json(); if (!r.ok) throw new Error(j.error || r.statusText); return j;
+};
+// Diálogos propios: los avisos nativos (confirm/prompt/alert) pueden estar bloqueados y fallar en silencio.
+// Con `fecha` (valor inicial AAAA-MM-DDTHH:mm) muestra un selector de fecha y hora obligatorio y devuelve su valor.
+function dialogo({ titulo, texto = '', input = false, ok = 'Confirmar', requerido = false, fecha: fechaIni = null, alCambiarFecha = null }) {
+  return new Promise((resolve) => {
+    const ov = document.createElement('div'); ov.className = 'modal';
+    ov.innerHTML = `<div class="caja" role="dialog" aria-modal="true"><h3>${esc(titulo)}</h3>${fechaIni !== null ? `<label class="c" style="margin-top:0">Fecha y hora de publicación (${esc(estado.zona)})</label><input type="datetime-local" data-fecha value="${esc(fechaIni)}" style="margin-bottom:12px"><p class="nota" data-fnota></p>` : ''}<p data-texto>${esc(texto)}</p>${input ? '<textarea></textarea>' : ''}<div class="acciones"><button class="btn ok" data-ok>${esc(ok)}</button><button class="btn" data-no>Cancelar</button></div></div>`;
+    const cerrar = (v) => { ov.remove(); resolve(v); };
+    const f = ov.querySelector('[data-fecha]');
+    const nota = () => { if (f && alCambiarFecha) ov.querySelector('[data-fnota]').textContent = alCambiarFecha(f.value); };
+    f?.addEventListener('input', nota); nota();
+    ov.addEventListener('click', (e) => {
+      if (e.target.matches('[data-no]') || e.target === ov) cerrar(null);
+      if (e.target.matches('[data-ok]')) {
+        if (f) { if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(f.value)) return f.focus(); return cerrar(f.value); }
+        const v = input ? ov.querySelector('textarea').value.trim() : true; if (requerido && !v) return ov.querySelector('textarea').focus(); cerrar(input ? (v || true) : true);
+      }
+    });
+    ov.addEventListener('keydown', (e) => { if (e.key === 'Escape') cerrar(null); });
+    document.body.appendChild(ov); (f || ov.querySelector('textarea') || ov.querySelector('[data-ok]')).focus();
+  });
+}
+function aviso(texto, error = false) {
+  const el = document.createElement('div'); el.className = 'toast' + (error ? ' error' : ''); el.textContent = texto;
+  document.body.appendChild(el); setTimeout(() => el.remove(), error ? 12000 : 4500);
+  el.addEventListener('click', () => el.remove());
+}
+// Subida de un archivo con barra de progreso (los videos pueden pesar cientos de MB).
+function subir(file, onProgress) {
+  return new Promise((resolve, reject) => {
+    const x = new XMLHttpRequest();
+    x.open('POST', '/api/archivos?nombre=' + encodeURIComponent(file.name));
+    x.setRequestHeader('X-Oficina', '1'); x.setRequestHeader('Content-Type', 'application/octet-stream');
+    x.upload.onprogress = (e) => e.lengthComputable && onProgress?.(e.loaded / e.total);
+    x.onload = () => { let j = {}; try { j = JSON.parse(x.responseText); } catch {} x.status === 200 ? resolve(j) : reject(new Error(j.error || 'No se pudo subir ' + file.name)); };
+    x.onerror = () => reject(new Error('Se cortó la conexión subiendo ' + file.name));
+    x.send(file);
+  });
+}
+
+const ESTADOS = { borrador:'Borrador', qa_fallida:'Bloqueada por calidad', pendiente_aprobacion:'Pendiente de aprobación', ajustes_solicitados:'Ajustes solicitados', rechazada:'Rechazada', aprobada:'Aprobada y programada', publicando:'Publicando', publicada:'Publicada', verificada:'Publicada (LinkedIn devolvió su identificador)', fallida:'Fallida', vencida:'Vencida' };
+const ORIGEN = { manual:'Escrita a mano', claude:'Pedida a Claude', agentes:'Parrilla automática' };
+const TIPO = { texto:'Solo texto', imagen:'Imagen', 'varias imagenes':'Varias imágenes', gif:'GIF', video:'Video' };
+const CAMPOS = { impressions:'Impresiones', reach:'Alcance (miembros)', reactions:'Reacciones', comments:'Comentarios', shares:'Compartidos', saves:'Guardados', sends:'Envíos', clicks:'Clics en enlaces', followers_gained:'Seguidores ganados', profile_views:'Visitas al perfil' };
+let estado = {}, piezas = [], vista = 'proximas', filtroEstado = '', lamina = {}, proximas = [];
+let manualArchivos = []; let pedidos = [];
+
+const fecha = (l) => { const d = new Date(l + ':00'); return d.toLocaleDateString('es-CO', { weekday:'short', day:'numeric', month:'short' }) + ' · ' + l.slice(11); };
+const ahoraLocal = () => { const d = new Date(Date.now() - new Date().getTimezoneOffset() * 60000); return d.toISOString().slice(0, 16); };
+const esVideo = (f) => /\.mp4$/i.test(f);
+const medio = (rel, v) => esVideo(rel) ? `<video src="/${esc(rel)}" controls preload="metadata"></video>` : `<img src="/${esc(rel)}?v=${v}" alt="">`;
+
+function tarjeta(p) {
+  const n = p.media.length, i = Math.min(lamina[p.id] ?? 0, Math.max(n - 1, 0));
+  const v = p.current_hash.slice(0, 8);
+  const img = n ? `<div class="carr">${medio(p.media[i], v)}${n > 1 ? `<span class="cnt">${i+1}/${n}</span><button class="ant" data-a="lam" data-d="-1">‹</button><button class="sig" data-a="lam" data-d="1">›</button>` : ''}</div>` : '';
+  const tags = p.hashtags.length ? `<span class="tags">${p.hashtags.map((h) => '#' + esc(h)).join(' ')}</span>` : '';
+  return `<div class="tarjeta"><div class="cab"><div class="avatar"></div><div><b>${esc(estado.marca.nombre)}</b><br><span class="nota">${esc(estado.marca.usuario)} · LinkedIn</span></div></div><div class="txt">${esc(p.body)}\n\n${tags}</div>${img}</div>`;
+}
+
+// Textos editables de las láminas de marca. Los datos de los gráficos no se tocan aquí.
+const CAMPOS_IMG = { kicker: 'Antetítulo', title: 'Título', subtitle: 'Subtítulo', value: 'Cifra destacada', body: 'Texto', source: 'Fuente', author: 'Autor' };
+function camposImagen(p) {
+  const slides = p.visual?.slides ?? [];
+  if (!slides.length || p.visual?.archivos?.length) return '';
+  return `<label>Texto de la imagen de marca</label>` + slides.map((s, i) =>
+    `<div class="lam"><b>Lámina ${i + 1} · ${esc(s.kind)}</b>` + Object.entries(CAMPOS_IMG).filter(([f]) => s[f] !== undefined && s[f] !== '').map(([f, l]) =>
+      `<label>${l}</label>` + (['title', 'body', 'subtitle'].includes(f) ? `<textarea data-slide="${i}" data-f="${f}" style="min-height:70px">${esc(s[f])}</textarea>` : `<input type="text" data-slide="${i}" data-f="${f}" style="width:100%" value="${esc(s[f])}">`)).join('') +
+    (s.chart ? '<p class="nota">Los datos del gráfico (valores, unidad, fecha de consulta) no se editan aquí, para no alterar cifras verificadas.</p>' : '') + '</div>').join('');
+}
+function camposArchivos(p) {
+  const a = p.visual?.archivos ?? [];
+  if (!a.length) return '';
+  return `<label>Archivos</label>` + a.map((f, i) => `<div class="archivo">${medio(f.file, p.current_hash.slice(0,8))}<div>
+      <b>${esc(f.name)}</b> <span class="nota">${esc(TIPO[f.kind === 'gif' ? 'gif' : f.kind === 'video' ? 'video' : 'imagen'])} · ${(f.bytes / 1048576).toFixed(1)} MB${f.width ? ` · ${f.width}×${f.height}` : ''}</span>
+      ${f.kind === 'video' ? `<label>Título del video</label><input type="text" data-arch="${i}" data-f="title" style="width:100%" value="${esc(f.title)}">` : `<label>Texto alternativo</label><input type="text" data-arch="${i}" data-f="alt" style="width:100%" value="${esc(f.alt)}">`}
+    </div><button class="btn peq no" data-a="quitarArch" data-i="${i}">Quitar</button></div>`).join('') + `<p class="nota">Para agregar o reemplazar archivos, crea una publicación nueva y rechaza esta.</p>`;
+}
+
+function ficha(p) {
+  const pend = p.status === 'pendiente_aprobacion';
+  const cerrada = ['publicando','publicada','verificada'].includes(p.status);
+  const qa = (l, c, t) => l.length ? `<div class="qa ${c}"><b>${t}</b><ul>${l.map((e) => `<li>${esc(e)}</li>`).join('')}</ul></div>` : '';
+  const largo = [...(p.body + (p.hashtags.length ? '\n\n' + p.hashtags.map((h) => '#' + h).join(' ') : ''))].length;
+  return `<div class="ficha">
+    <div class="meta"><span>${p.fecha_definida ? fecha(p.scheduled_local) : '<b style="color:var(--berm)">Fecha por definir al aprobar</b>'}</span><span>${esc(TIPO[p.tipo] ?? p.tipo)}</span><span>${esc(ORIGEN[p.origin] ?? p.origin)}</span><span>${esc(estado.pilares[p.pillar] ?? p.pillar)}</span><span class="estado ${p.status}">${ESTADOS[p.status]}</span></div>
+    <h3>#${p.id} · ${esc(p.title)}</h3>
+    ${qa(p.qa.errors, '', 'Control de calidad: debe corregirse antes de aprobar')}${qa(p.qa.warnings, 'adv', 'Advertencias para tu criterio')}
+    ${p.last_error ? `<div class="qa"><b>Último error de publicación</b><br>${esc(p.last_error)}</div>` : ''}
+    <dl>
+      ${p.objective ? `<dt>Objetivo</dt><dd>${esc(p.objective)}</dd>` : ''}${p.audience ? `<dt>Público</dt><dd>${esc(p.audience)}</dd>` : ''}
+      ${p.justification ? `<dt>Justificación</dt><dd>${esc(p.justification)}</dd>` : ''}
+      <dt>Fuentes</dt><dd>${p.sources.map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.publisher ? s.publisher + ': ' : '')}${esc(s.title)}</a>${s.date ? ' (' + esc(s.date) + ')' : ''}`).join('<br>') || '<span class="nota">Ninguna declarada</span>'}</dd>
+      ${p.claims.length ? `<dt>Afirmaciones</dt><dd>${p.claims.map((c) => `<b>${esc(c.type)}</b>: ${esc(c.text)}`).join('<br>')}</dd>` : ''}
+      ${p.permalink ? `<dt>Publicación</dt><dd><a href="${esc(p.permalink)}" target="_blank" rel="noopener">${esc(p.permalink)}</a> · ${esc(p.published_local ?? '')}</dd>` : ''}
+    </dl>
+    <p class="nota">${p.media.length} archivo(s) · ${largo}/${estado.limites.linkedin.chars} caracteres con hashtags</p>
+    <div class="acciones">
+      ${pend ? `<button class="btn ok" data-a="aprobar">Aprobar esta publicación</button>` : ''}
+      ${p.status === 'aprobada' ? `<button class="btn" data-a="retirar">Retirar aprobación</button>` : ''}
+      ${!cerrada && p.status !== 'rechazada' ? `<button class="btn" data-a="ajustes">Pedir cambios a Claude</button><button class="btn no" data-a="rechazar">Rechazar</button>` : ''}
+      ${['fallida','vencida','rechazada'].includes(p.status) ? `<button class="btn" data-a="reabrir">Reabrir para revisión</button>` : ''}
+    </div>
+    ${cerrada ? `<details><summary>Registrar métricas de esta publicación</summary><div class="edit" data-form="metricas">
+        <p class="nota">Copia las cifras que LinkedIn muestra en la publicación (Ver estadísticas). Deja vacío lo que no veas.</p>
+        <div class="rejilla">${Object.entries(CAMPOS).map(([k, l]) => `<div><label>${l}</label><input type="number" min="0" data-k="${k}" style="width:100%"></div>`).join('')}</div>
+        <div class="acciones"><button class="btn pri" data-a="metricas">Guardar métricas</button></div></div></details>` : `
+    <details><summary>Editar texto, hashtags, archivos u hora</summary><div class="edit">
+      <label>Texto</label><textarea data-k="body" style="min-height:180px">${esc(p.body)}</textarea>
+      <label>Hashtags (separados por espacio)</label><input type="text" data-k="hashtags" style="width:100%" value="${esc(p.hashtags.join(' '))}">
+      ${p.origin === 'manual' ? `<label>Fuentes (una por línea)</label><textarea data-k="fuentes" style="min-height:60px">${esc(p.sources.map((s) => (s.title && s.title !== s.url ? s.title + ' ' : '') + s.url).join('\n'))}</textarea>` : ''}
+      ${camposArchivos(p)}${camposImagen(p)}
+      <label>Fecha y hora (${esc(estado.zona)})${p.fecha_definida ? '' : ' · por definir: puedes elegirla aquí o al aprobar'}</label><input type="datetime-local" data-k="scheduled_local" value="${p.fecha_definida ? p.scheduled_local : ''}">
+      <div class="acciones"><button class="btn pri" data-a="editar">Guardar cambios</button><span class="nota">Guardar no programa la publicación: después pulsa «Aprobar esta publicación». Cambiar el contenido de una publicación aprobada retira la aprobación; cambiar solo la hora, no.</span></div>
+    </div></details>`}
+    <details data-hist><summary>Historial</summary><div class="nota">Cargando…</div></details>
+  </div>`;
+}
+
+function calendario() {
+  const hoy = new Date(); hoy.setHours(0,0,0,0);
+  const lunes = new Date(hoy); lunes.setDate(hoy.getDate() - ((hoy.getDay() + 6) % 7));
+  const dias = [];
+  for (let i = 0; i < 14; i++) { const d = new Date(lunes); d.setDate(lunes.getDate() + i); dias.push(d); }
+  const clave = (d) => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  $('#cal').innerHTML = dias.map((d) => {
+    const k = clave(d); const del = proximas.filter((p) => p.fecha_definida && p.status !== 'rechazada').filter((p) => (p.status === 'verificada' || p.status === 'publicada' ? p.published_local ?? p.scheduled_local : p.scheduled_local).startsWith(k));
+    return `<div class="dia ${k === clave(hoy) ? 'hoy' : ''}"><b>${d.toLocaleDateString('es-CO', { weekday:'short', day:'numeric', month:'short' })}</b>${del.map((p) => `<button class="slot ${p.status}" data-ver="${p.id}" title="${esc(ESTADOS[p.status])}: ${esc(p.title)}">${p.scheduled_local.slice(11)} ${esc(p.title)}</button>`).join('')}</div>`;
+  }).join('');
+  const sinFecha = proximas.filter((p) => !p.fecha_definida && !['rechazada', 'publicada', 'verificada'].includes(p.status));
+  $('#sinFecha').innerHTML = sinFecha.length ? `<div class="alerta warn">${sinFecha.length} publicación(es) sin fecha esperan tu revisión: ${sinFecha.map((p) => `<a href="#" data-ver="${p.id}">#${p.id} ${esc(p.title.slice(0, 50))}</a>`).join(' · ')}. La fecha se elige al aprobar.</div>` : '';
+}
+
+function pintarPiezas() {
+  const lista = piezas.filter((p) => !filtroEstado || p.status === filtroEstado);
+  $('#piezas').innerHTML = lista.length ? lista.map((p) => `<article class="pieza" id="p${p.id}" data-id="${p.id}"><div class="previa">${tarjeta(p)}</div>${ficha(p)}</article>`).join('')
+    : `<div class="vacio">No hay publicaciones en esta vista.<br><br><button class="btn pri" data-ir="nueva">Crear una publicación</button></div>`;
+  const est = [...new Set(piezas.map((p) => p.status))];
+  const cuenta = (e) => piezas.filter((p) => p.status === e).length;
+  $('#fEstado').innerHTML = est.length > 1 ? `<span class="chip ${filtroEstado ? '' : 'on'}" data-est="">Todos los estados</span>` + est.map((e) => `<span class="chip ${filtroEstado === e ? 'on' : ''}" data-est="${e}">${ESTADOS[e]} (${cuenta(e)})</span>`).join('') : '';
+}
+
+function pintarEncargos() {
+  const e = estado.encargos ?? [];
+  const NOM = { en_cola:'En cola', en_curso:'Claude está trabajando', lista:'Lista para revisión', fallida:'Falló' };
+  $('#encargos').innerHTML = e.length ? `<div class="panel"><b>Encargos a Claude (últimas 24 h)</b>${e.map((j) => `<div class="alerta ${j.status === 'fallida' ? 'error' : ''}">${esc(NOM[j.status])} · ${esc(j.request.tema)} · ${j.request.local_datetime ? fecha(j.request.local_datetime) : 'fecha por definir'}${j.detail ? ' · <span class="nota">' + esc(j.detail) + '</span>' : ''}${j.post_id ? ` · <a href="#" data-ver="${j.post_id}">ver pieza #${j.post_id}</a>` : ''}</div>`).join('')}</div>` : '';
+}
+
+async function cargar() {
+  estado = await api('/api/estado');
+  const m = $('#modo'); m.textContent = estado.modo === 'real' ? 'Publicación real' : 'Modo simulación'; m.className = 'modo ' + estado.modo;
+  $('#alertas').innerHTML = estado.alertas.length ? estado.alertas.map((a) => `<div class="alerta ${a.level}">${esc(a.at.slice(0,16).replace('T',' '))} UTC · ${esc(a.message)}</div>`).join('') + `<p><button class="btn peq" id="vistasAl">Marcar alertas como vistas</button></p>` : '';
+  pintarEncargos();
+  [piezas, proximas] = await Promise.all([api('/api/piezas?vista=' + vista), api('/api/piezas?vista=todas')]);
+  calendario(); pintarPiezas(); prepararNueva();
+}
+
+// ---------- Nueva publicación ----------
+let nuevaLista = false;
+function prepararNueva() {
+  if (nuevaLista) return; nuevaLista = true;
+  $('#mPilar').innerHTML = Object.entries(estado.pilares).map(([k, v]) => `<option value="${k}" ${k === 'innovacion' ? 'selected' : ''}>${esc(v)}</option>`).join('');
+  $('#mFecha').value = siguienteFranja(0);
+  pedidos = [nuevoPedido()]; pintarPedidos(); contar();
+}
+// Propone la siguiente franja de prueba libre a partir de mañana (hora local), saltando las ya ocupadas.
+function siguienteFranja(n) {
+  const franjas = estado.horarios?.linkedin ?? ['07:45', '12:15', '17:30'];
+  const ocupadas = new Set(proximas.filter((p) => p.fecha_definida && p.status !== 'rechazada').map((p) => p.scheduled_local).concat(pedidos.map((x) => x.local_datetime).filter(Boolean)));
+  const d = new Date(); d.setDate(d.getDate() + 1);
+  const out = [];
+  for (let i = 0; i < 60 && out.length <= n; i++) {
+    const dia = new Date(d); dia.setDate(d.getDate() + i);
+    if ([0, 6].includes(dia.getDay())) continue; // días hábiles
+    const k = `${dia.getFullYear()}-${String(dia.getMonth()+1).padStart(2,'0')}-${String(dia.getDate()).padStart(2,'0')}`;
+    // Una publicación por día como máximo, en la primera franja libre de ese día.
+    if ([...ocupadas].some((o) => o.startsWith(k))) continue;
+    out.push(`${k}T${franjas[dia.getDate() % franjas.length]}`); // rota las franjas de prueba según el día
+  }
+  return out[n] ?? ahoraLocal();
+}
+// La fecha es opcional: si queda vacía, se define al aprobar la pieza.
+const nuevoPedido = () => ({ tema: "", indicaciones: "", local_datetime: "", imagen: "una" });
+function pintarPedidos() {
+  $('#cPedidos').innerHTML = pedidos.map((x, i) => `<div class="pedido" data-ped="${i}">
+    <div class="acciones" style="margin-top:6px"><b>Publicación ${i + 1}</b><span style="flex:1"></span>${pedidos.length > 1 ? `<button class="btn peq no" data-quitarped="${i}">Quitar</button>` : ''}</div>
+    <label class="c">Tema</label><input type="text" data-pf="tema" style="width:100%" value="${esc(x.tema)}" placeholder="Ej.: por qué las pymes colombianas venden poco por canales digitales">
+    <label class="c">Indicaciones para Claude (opcional)</label><textarea data-pf="indicaciones" style="min-height:60px" placeholder="Tono, extensión, enfoque, datos que quieres incluir, llamado a la acción…">${esc(x.indicaciones)}</textarea>
+    <div class="rejilla">
+      <div><label class="c">Fecha y hora (opcional)</label><input type="datetime-local" data-pf="local_datetime" value="${esc(x.local_datetime)}"><div class="nota">Si la dejas vacía, la eliges al aprobar.</div></div>
+      <div><label class="c">Imagen</label><select data-pf="imagen">
+        <option value="una" ${x.imagen === 'una' ? 'selected' : ''}>Una imagen de marca (dato, gráfico o cita)</option>
+        <option value="carrusel" ${x.imagen === 'carrusel' ? 'selected' : ''}>Carrusel de marca (4 a 8 láminas)</option>
+        <option value="ninguna" ${x.imagen === 'ninguna' ? 'selected' : ''}>Solo texto</option></select></div>
+    </div></div>`).join('');
+  $('#cPedir').textContent = pedidos.length > 1 ? `Pedir a Claude (${pedidos.length} publicaciones)` : 'Pedir a Claude';
+  $('#cPedir').disabled = !estado.claude; $('#cSinClave').classList.toggle('oculto', estado.claude);
+  $('#cSinClave').innerHTML = '<b>Claude no está conectado.</b> Inicia sesión en este equipo con <code>ant auth login</code> (o pon una clave en <code>.env</code> como <code>ANTHROPIC_API_KEY=…</code>) y reinicia el servidor. Mientras tanto puedes escribir la publicación tú.';
+}
+function contar() {
+  const tags = $('#mTags').value.split(/[\s,]+/).filter(Boolean).map((h) => '#' + h.replace(/^#/, ''));
+  const n = [...($('#mTexto').value + (tags.length ? '\n\n' + tags.join(' ') : ''))].length;
+  const lim = estado.limites?.linkedin?.chars ?? 3000;
+  $('#mCont').textContent = `${n} / ${lim} caracteres con hashtags`; $('#mCont').classList.toggle('mal', n > lim);
+}
+function pintarArchivosManual() {
+  $('#mLista').innerHTML = manualArchivos.map((f, i) => `<div class="archivo">${f.file ? medio(f.file, 'n') : '<div class="nota">Subiendo…</div>'}<div>
+      <b>${esc(f.name)}</b> <span class="nota">${f.kind ? esc(f.kind === 'video' ? 'Video' : f.kind === 'gif' ? 'GIF' : 'Imagen') + ' · ' + (f.bytes / 1048576).toFixed(1) + ' MB' + (f.width ? ` · ${f.width}×${f.height}` : '') + (f.frames > 1 ? ` · ${f.frames} cuadros` : '') : ''}</span>
+      ${f.progreso != null && !f.file ? `<div class="barraP"><i style="width:${Math.round(f.progreso * 100)}%"></i></div>` : ''}
+      ${f.file ? (f.kind === 'video' ? `<label class="c">Título del video</label><input type="text" data-marc="${i}" data-f="title" style="width:100%" value="${esc(f.title ?? '')}">` : `<label class="c">Texto alternativo (describe la imagen)</label><input type="text" data-marc="${i}" data-f="alt" style="width:100%" value="${esc(f.alt ?? '')}">`) : ''}
+    </div><button class="btn peq no" data-quitarm="${i}">Quitar</button></div>`).join('');
+}
+
+document.addEventListener('input', (ev) => {
+  const t = ev.target;
+  if (t.id === 'mTexto' || t.id === 'mTags') contar();
+  if (t.dataset.pf) pedidos[Number(t.closest('[data-ped]').dataset.ped)][t.dataset.pf] = t.value;
+  if (t.dataset.marc !== undefined) manualArchivos[Number(t.dataset.marc)][t.dataset.f] = t.value;
+});
+document.addEventListener('change', async (ev) => {
+  const t = ev.target;
+  if (t.dataset.pf) pedidos[Number(t.closest('[data-ped]').dataset.ped)][t.dataset.pf] = t.value;
+  if (t.id === 'importarXlsx') {
+    const f = t.files[0]; if (!f) return;
+    try {
+      const r = await fetch('/api/metricas/importar', { method: 'POST', headers: { 'X-Oficina': '1', 'Content-Type': 'application/octet-stream' }, body: f }).then(async (x) => { const j = await x.json(); if (!x.ok) throw new Error(j.error); return j; });
+      await analitica();
+      const fmt = (l) => l.map((p) => `#${p.id} ${esc(p.title.slice(0, 60))}${p.repetida ? ' (sin cambios)' : ''}`).join('<br>');
+      $('#importeSalida').innerHTML = `<div class="panel"><b>Importación del periodo ${esc(r.periodo?.inicio ?? '?')} a ${esc(r.periodo?.fin ?? '?')}</b>
+        ${r.importadas.length ? `<p>Con todas las métricas (${r.importadas.length}):<br>${fmt(r.importadas)}</p>` : ''}
+        ${r.parciales.length ? `<p>Solo impresiones e interacciones totales, porque LinkedIn solo las incluye en la lista de publicaciones principales (${r.parciales.length}):<br>${fmt(r.parciales)}</p>` : ''}
+        ${r.sin_cubrir.length ? `<p class="nota">No importadas porque el periodo exportado empieza después de su publicación y sus cifras serían parciales; exporta un periodo más largo (${r.sin_cubrir.length}):<br>${fmt(r.sin_cubrir)}</p>` : ''}
+        <p class="nota">${r.otras_publicaciones} publicación(es) del archivo no salieron de este aplicativo y no se importaron.${r.seguidores?.total != null ? ` Seguidores registrados: ${num(r.seguidores.total)} al ${esc(r.seguidores.fecha)}.` : ''}</p></div>`;
+      aviso('Métricas importadas.');
+    } catch (e) { aviso(e.message, true); }
+    t.value = ''; return;
+  }
+  if (t.id === 'mArchivos') {
+    for (const file of [...t.files]) {
+      const item = { name: file.name, progreso: 0 }; manualArchivos.push(item); pintarArchivosManual();
+      try { Object.assign(item, await subir(file, (p) => { item.progreso = p; pintarArchivosManual(); })); }
+      catch (e) { manualArchivos.splice(manualArchivos.indexOf(item), 1); aviso(e.message, true); }
+      pintarArchivosManual();
+    }
+    t.value = '';
+  }
+});
+
+document.addEventListener('click', async (ev) => {
+  const t = ev.target;
+  const irA = (tab) => { $$('nav button').forEach((b) => b.classList.toggle('on', b.dataset.tab === tab)); ['publicaciones','nueva','analitica','sistema'].forEach((s) => $('#' + s).classList.toggle('oculto', s !== tab)); if (tab === 'analitica') analitica(); if (tab === 'sistema') sistema(); };
+  if (t.dataset.tab) return irA(t.dataset.tab);
+  if (t.dataset.ir) return irA(t.dataset.ir);
+  if (t.dataset.ver) {
+    ev.preventDefault(); irA('publicaciones');
+    if (!piezas.some((p) => p.id === Number(t.dataset.ver))) { vista = 'todas'; filtroEstado = ''; $$('[data-vista]').forEach((c) => c.classList.toggle('on', c.dataset.vista === vista)); await cargar(); }
+    return $('#p' + t.dataset.ver)?.scrollIntoView({ behavior: 'smooth' });
+  }
+  if (t.dataset.vista) { vista = t.dataset.vista; filtroEstado = ''; $$('[data-vista]').forEach((c) => c.classList.toggle('on', c === t)); return cargar(); }
+  if (t.dataset.est !== undefined) { filtroEstado = t.dataset.est; return pintarPiezas(); }
+  if (t.dataset.modo) { $$('[data-modo]').forEach((c) => c.classList.toggle('on', c === t)); $('#fManual').classList.toggle('oculto', t.dataset.modo !== 'manual'); $('#fClaude').classList.toggle('oculto', t.dataset.modo !== 'claude'); return; }
+  if (t.id === 'vistasAl') { await api('/api/alertas/vistas', {}); return cargar(); }
+  if (t.dataset.quitarm !== undefined) { manualArchivos.splice(Number(t.dataset.quitarm), 1); return pintarArchivosManual(); }
+  if (t.id === 'cOtra') { pedidos.push(nuevoPedido()); return pintarPedidos(); }
+  if (t.dataset.quitarped !== undefined) { pedidos.splice(Number(t.dataset.quitarped), 1); return pintarPedidos(); }
+  if (t.id === 'mCrear') {
+    if (manualArchivos.some((f) => !f.file)) return aviso('Espera a que terminen de subir los archivos.', true);
+    t.disabled = true;
+    try {
+      const p = await api('/api/piezas', { body: $('#mTexto').value, hashtags: $('#mTags').value, pillar: $('#mPilar').value, fuentes: $('#mFuentes').value, local_datetime: $('#mFecha').value, title: $('#mTitulo').value, archivos: manualArchivos.map(({ file, alt, title }) => ({ file, alt, title })) });
+      aviso(p.status === 'qa_fallida' ? `Pieza #${p.id} creada, pero el control de calidad encontró algo que corregir.` : `Pieza #${p.id} creada. Revísala y apruébala en «Publicaciones».`, p.status === 'qa_fallida');
+      manualArchivos = []; pintarArchivosManual(); ['#mTexto', '#mTags', '#mFuentes', '#mTitulo'].forEach((s) => $(s).value = ''); contar();
+      vista = 'proximas'; await cargar(); $('#mFecha').value = siguienteFranja(0); irA('publicaciones'); $('#p' + p.id)?.scrollIntoView({ behavior: 'smooth' });
+    } catch (e) { aviso(e.message, true); } finally { t.disabled = false; }
+    return;
+  }
+  if (t.id === 'cPedir') {
+    const validos = pedidos.filter((x) => x.tema.trim());
+    if (!validos.length) return aviso('Escribe el tema de al menos una publicación.', true);
+    const ok = await dialogo({ titulo: `Pedir ${validos.length} publicación(es) a Claude`, ok: 'Pedir', texto: validos.map((x) => `• ${x.local_datetime ? fecha(x.local_datetime) : 'Fecha por definir'}: ${x.tema}`).join('\n') + '\n\nClaude investigará y redactará en segundo plano (unos minutos por pieza). Consume créditos de la API.' });
+    if (!ok) return;
+    try { await api('/api/claude', { pedidos: validos }); aviso('Encargo enviado. Las piezas aparecerán en «Publicaciones» cuando estén listas.'); pedidos = []; pedidos.push(nuevoPedido()); pintarPedidos(); irA('publicaciones'); await cargar(); }
+    catch (e) { aviso(e.message, true); }
+    return;
+  }
+  if (t.id === 'informe7' || t.id === 'informe30') { t.disabled = true; const r = await api('/api/informe', { dias: t.id === 'informe7' ? 7 : 30 }).catch((e) => ({ markdown: e.message })); $('#informeSalida').textContent = r.markdown; t.disabled = false; return; }
+  if (t.id === 'actualizarMet') { t.disabled = true; const r = await api('/api/metricas/actualizar', {}).catch((e) => ({ motivo: e.message })); aviso(r.motivo ?? `${r.actualizadas} publicación(es) actualizadas.${r.errores?.length ? ' Errores: ' + r.errores.join('; ') : ''}`, Boolean(r.motivo)); t.disabled = false; return analitica(); }
+  if (t.id === 'guardarSeg') { await api('/api/seguidores', { linkedin: $('#seg-linkedin').value }); aviso('Seguidores registrados.'); return analitica(); }
+  if (t.id === 'diasAn') return;
+
+  const art = t.closest('.pieza'); const a = t.dataset.a; if (!art || !a) return;
+  const id = Number(art.dataset.id); const p = piezas.find((x) => x.id === id);
+  try {
+    if (a === 'lam') { lamina[id] = ((lamina[id] ?? 0) + Number(t.dataset.d) + p.media.length) % p.media.length; $('.previa', art).innerHTML = tarjeta(p); return; }
+    if (a === 'quitarArch') { t.closest('.archivo').remove(); return; }
+    if (a === 'aprobar') {
+      const real = estado.modo === 'real';
+      const cuando = await dialogo({ titulo: `Aprobar la publicación #${id}`, ok: real ? 'Aprobar y programar' : 'Aprobar (simulación)',
+        fecha: p.fecha_definida ? p.scheduled_local : siguienteFranja(0),
+        alCambiarFecha: (v) => !v ? 'Elige la fecha y la hora.' : `Se publicará automáticamente en LinkedIn el ${fecha(v)}.${new Date(v + ':00') <= new Date() ? ' Esa hora ya pasó: saldrá en menos de un minuto.' : ''}${proximas.some((x) => x.id !== id && x.fecha_definida && x.scheduled_local.slice(0, 10) === v.slice(0, 10) && !['rechazada'].includes(x.status)) ? ' Ojo: ese día ya hay otra publicación.' : ''}`,
+        texto: real ? 'MODO REAL: la publicación será pública en tu perfil. El servidor debe estar encendido a esa hora.' : 'Modo simulación: no llegará a LinkedIn.' });
+      if (!cuando) return;
+      await api(`/api/piezas/${id}/aprobar`, { hash: p.current_hash, scheduled_local: cuando });
+      aviso(real ? `Aprobada. Se publicará el ${fecha(cuando)}.` : 'Aprobada (simulación).');
+    }
+    else if (a === 'rechazar') { const c = await dialogo({ titulo: `Rechazar la publicación #${id}`, texto: 'Puedes indicar el motivo (opcional).', input: true, ok: 'Rechazar' }); if (c === null) return; await api(`/api/piezas/${id}/rechazar`, { comentario: c === true ? '' : c }); }
+    else if (a === 'ajustes') { const c = await dialogo({ titulo: `Pedir cambios a Claude (#${id})`, texto: '¿Qué debe cambiar? Claude aplicará el ajuste y la pieza volverá a tu revisión.', input: true, ok: 'Enviar', requerido: true }); if (!c) return; const r = await api(`/api/piezas/${id}/ajustes`, { comentario: c }); if (r.aviso) aviso(r.aviso, !estado.claude); }
+    else if (a === 'retirar' || a === 'reabrir') await api(`/api/piezas/${id}/${a}`, {});
+    else if (a === 'editar') {
+      const g = (k) => $(`[data-k="${k}"]`, art)?.value;
+      const slides = structuredClone(p.visual?.slides ?? []);
+      $$('[data-slide]', art).forEach((el) => { slides[Number(el.dataset.slide)][el.dataset.f] = el.value; });
+      let archivos;
+      if (p.visual?.archivos?.length) {
+        archivos = $$('.archivo', art).map((box) => { const inp = box.querySelector('[data-arch]'); const orig = p.visual.archivos[Number(inp.dataset.arch)]; return { file: orig.file, alt: inp.dataset.f === 'alt' ? inp.value : orig.alt, title: inp.dataset.f === 'title' ? inp.value : orig.title }; });
+      }
+      const r = await api(`/api/piezas/${id}/editar`, { body: g('body'), hashtags: g('hashtags'), fuentes: g('fuentes'), scheduled_local: g('scheduled_local'), visual: slides.length && !archivos ? { slides } : undefined, archivos });
+      if (r.aviso) aviso(r.aviso);
+    }
+    else if (a === 'metricas') { const b = {}; $$('[data-form="metricas"] [data-k]', art).forEach((i) => b[i.dataset.k] = i.value); const r = await api(`/api/piezas/${id}/metricas`, b); aviso(r.aviso ?? 'Métricas guardadas'); }
+    await cargar();
+  } catch (e) { aviso(e.message, true); await cargar(); }
+});
+document.addEventListener('toggle', async (ev) => {
+  const d = ev.target; if (!d.matches?.('[data-hist]') || !d.open) return;
+  const h = await api(`/api/piezas/${d.closest('.pieza').dataset.id}/historial`);
+  d.querySelector('div').innerHTML = h.map((e) => `${esc(e.at.slice(0,19).replace('T',' '))} UTC · <b>${esc(e.actor)}</b> · ${esc(e.type)} ${e.detail ? esc(e.detail) : ''}`).join('<br>');
+}, true);
+
+// ---------- Analítica ----------
+const pct = (x) => x == null ? 's/d' : (x * 100).toFixed(2) + ' %';
+const num = (x) => x == null ? 's/d' : Number(x).toLocaleString('es-CO');
+const tabla = (t, g, nombres = {}) => `<h3>${t}</h3><div class="tabla"><table><tr><th>Grupo</th><th>Piezas</th><th>Con métricas</th><th>Impresiones</th><th>Promedio por pieza</th><th>Interacciones</th><th>Comentarios</th><th>Tasa de interacción</th></tr>${Object.entries(g).map(([k, v]) => `<tr><td>${esc(nombres[k] ?? k)}</td><td>${v.n}</td><td>${v.medidas}</td><td>${num(v.impressions)}</td><td>${num(v.imp_promedio)}</td><td>${num(v.interactions)}</td><td>${num(v.comments)}</td><td>${pct(v.rate)}</td></tr>`).join('') || '<tr><td colspan="8" class="nota">Sin publicaciones en el periodo</td></tr>'}</table></div>`;
+function graficaEvolucion(ev) {
+  if (ev.length < 2) return '<p class="nota">La gráfica aparece cuando haya al menos dos publicaciones con métricas.</p>';
+  const W = 900, H = 220, pad = 36, max = Math.max(...ev.map((e) => e.impressions), 1);
+  const bw = (W - pad * 2) / ev.length;
+  const bars = ev.map((e, i) => { const h = (e.impressions / max) * (H - pad * 2); const x = pad + i * bw + bw * 0.15; return `<rect x="${x}" y="${H - pad - h}" width="${bw * 0.7}" height="${h}" fill="#3D5A80"><title>#${e.id} · ${e.fecha} · ${num(e.impressions)} impresiones · tasa ${pct(e.rate)}</title></rect><text x="${x + bw * 0.35}" y="${H - pad + 14}" font-size="11" text-anchor="middle" fill="#8A94A6">#${e.id}</text>`; }).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Impresiones por publicación"><line x1="${pad}" y1="${H - pad}" x2="${W - pad}" y2="${H - pad}" stroke="#D9D4C7"/><text x="${pad}" y="16" font-size="12" fill="#8A94A6">Impresiones por publicación (máx. ${num(max)})</text>${bars}</svg>`;
+}
+async function analitica() {
+  const dias = Number($('#diasAn')?.value) || 30;
+  const d = await api('/api/analitica?dias=' + dias);
+  const seg = d.seguidores.at(-1) ?? {};
+  $('#analitica').innerHTML = `<div class="barra"><h2 style="margin:0">Analítica de LinkedIn</h2><span style="flex:1"></span>
+      <label>Periodo <select id="diasAn">${[7, 30, 90, 365].map((x) => `<option value="${x}" ${x === dias ? 'selected' : ''}>Últimos ${x} días</option>`).join('')}</select></label>
+      ${d.api_metricas ? '<button class="btn" id="actualizarMet">Actualizar métricas desde LinkedIn</button>' : ''}
+      <label class="btn pri" style="margin:0">Importar Excel de LinkedIn<input type="file" id="importarXlsx" accept=".xlsx" class="oculto"></label></div>
+    <p class="nota">Para actualizar las métricas: en LinkedIn ve a <b>Análisis</b> → estadísticas de publicaciones, elige <b>Últimos 90 días</b> (o un periodo que empiece antes de tus publicaciones), pulsa <b>Exportar</b> e importa aquí el archivo. Repítelo cuando quieras; cada importación actualiza las cifras.</p>
+    <div id="importeSalida"></div>
+    <div class="kpis">
+      <div class="kpi"><b>${d.publicaciones}</b><span>Publicaciones</span></div><div class="kpi"><b>${d.con_metricas}</b><span>Con métricas</span></div>
+      <div class="kpi"><b>${num(d.total.impressions ?? 0)}</b><span>Impresiones</span></div><div class="kpi"><b>${num(d.total.interactions ?? 0)}</b><span>Interacciones</span></div>
+      <div class="kpi"><b>${pct(d.tasa)}</b><span>Tasa de interacción</span></div><div class="kpi"><b>${num(d.total.comments ?? 0)}</b><span>Comentarios</span></div>
+    </div>
+    <h3>Lo que muestran los datos</h3><ul>${d.hallazgos.map((h) => `<li>${esc(h)}</li>`).join('')}</ul>
+    <div class="grafica">${graficaEvolucion(d.evolucion)}</div>
+    ${tabla('Por tipo de contenido', d.por_tipo, TIPO)}${tabla('Por franja horaria', d.por_franja)}${tabla('Por día de la semana', d.por_dia)}${tabla('Por pilar temático', d.por_pilar, d.pilares)}${tabla('Por origen', d.por_origen, ORIGEN)}
+    <h3>Detalle por publicación</h3><div class="tabla"><table><tr><th>Publicación</th><th>Fecha</th><th>Tipo</th>${Object.values(CAMPOS).map((l) => `<th>${l}</th>`).join('')}<th>Tasa</th><th>Medición</th></tr>
+      ${d.resultados.map((r) => `<tr><td><a href="#" data-ver="${r.id}">#${r.id}</a> ${esc(r.title.slice(0, 50))}</td><td>${esc(r.published_local)}</td><td>${esc(TIPO[r.tipo] ?? r.tipo)}</td>${Object.keys(CAMPOS).map((k) => `<td>${r.metrics ? num(r.metrics[k]) : '—'}</td>`).join('')}<td>${pct(r.rate)}</td><td class="nota">${r.medido ? esc(r.medido.fuente + ' · ' + r.medido.fecha) : 'sin registrar'}</td></tr>`).join('') || '<tr><td colspan="15" class="nota">Sin publicaciones en el periodo</td></tr>'}</table></div>
+    <h3>Recomendaciones del analista (Claude)</h3>${d.recomendaciones.length ? '<ul>' + d.recomendaciones.map((r) => `<li>${esc(r)}</li>`).join('') + '</ul>' : '<p class="nota">Aparecen al generar un informe con métricas y la clave de Claude configurada.</p>'}
+    <h3>Seguidores</h3><p class="nota">Último registro: ${seg.fecha ?? 'ninguno'} · ${num(seg.linkedin)}</p>
+    <div class="barra"><label>Seguidores hoy <input type="number" id="seg-linkedin" style="width:130px"></label><button class="btn" id="guardarSeg">Registrar</button></div>
+    <div class="barra"><button class="btn pri" id="informe7">Generar informe semanal</button><button class="btn" id="informe30">Generar informe mensual</button></div><pre id="informeSalida"></pre>`;
+  $('#diasAn').onchange = analitica;
+}
+function sistema() {
+  const l = estado.linkedin;
+  $('#sistema').innerHTML = `<h2>Sistema</h2>
+    <div class="panel"><p style="margin-top:0">Modo de publicación: <b>${estado.modo === 'real' ? 'REAL: las publicaciones aprobadas salen en LinkedIn' : 'Simulación: las publicaciones aprobadas se escriben en data/outbox, sin tocar LinkedIn'}</b>. Se cambia con <code>PUBLISH_MODE</code> en <code>.env</code>.</p>
+    <p>LinkedIn: ${l.configurada ? '' : '<b>faltan LINKEDIN_CLIENT_ID y LINKEDIN_CLIENT_SECRET en .env</b> · '}${l.connected ? `conectado como <b>${esc(l.account ?? '')}</b> · el acceso vence en ${l.expires_in_days} días` : '<b>sin conectar</b>'} ${l.configurada ? '<a class="btn peq" href="/oauth/linkedin/start">Conectar / renovar</a>' : ''}</p>
+    <p>Métricas por API: ${l.analitica ? 'activadas (LINKEDIN_ANALYTICS=true)' : 'desactivadas: se registran a mano (requieren el permiso r_member_postAnalytics aprobado por LinkedIn)'} · versión de la API: ${esc(l.version)}</p>
+    <p>Claude: ${estado.claude ? `conectado (${estado.claude_fuente === 'sesion' ? 'sesión de este equipo, <code>ant auth login</code>' : 'clave en .env'}) · modelo ` + esc(estado.modelo) : '<b>sin conectar</b> (inicia sesión con <code>ant auth login</code> o define ANTHROPIC_API_KEY en .env, y reinicia) — el modo manual funciona sin Claude'}.</p>
+    <p class="nota" style="margin-bottom:0">Importante: las publicaciones aprobadas solo salen si el servidor está encendido a su hora. Si el equipo estuvo apagado más de 2 horas después de la hora programada, la publicación queda «vencida» y hay que reprogramarla.</p></div>
+    <h3>Franjas sugeridas (${esc(estado.zona)})</h3><p>${(estado.horarios.linkedin ?? []).join(' · ')} <span class="nota">Hipótesis iniciales; el informe con Claude las ajusta según tus resultados.</span></p>
+    ${estado.claude ? `<h3>Parrilla automática</h3><p class="nota">Claude puede proponer la semana completa (${estado.frecuencia.linkedin} publicaciones) a partir de la actualidad.</p><button class="btn" id="planificar">Generar parrilla de la semana del ${estado.proxima_semana}</button><p class="nota" id="planEstado">${estado.planificando ? 'Planificando: ' + esc(estado.planificando.log.at(-1) ?? 'iniciando…') : esc(estado.ultimo_error_plan ?? '')}</p>` : ''}
+    <p class="nota">Guía completa: README.md.</p>`;
+  const b = $('#planificar'); if (b) b.onclick = async () => { if (!await dialogo({ titulo: 'Generar parrilla', texto: `Claude investigará y redactará ${estado.frecuencia.linkedin} publicaciones para la semana del ${estado.proxima_semana}. Consume créditos de la API.`, ok: 'Generar' })) return; await api('/api/planificar', { semana: estado.proxima_semana }).catch((e) => aviso(e.message, true)); aviso('Planificación iniciada.'); };
+}
+if (location.hash === '#sistema') cargar().then(() => $('[data-tab="sistema"]').click()); else cargar();
+// Refresco automático (sin interrumpir si hay algo abierto o se está escribiendo).
+setInterval(() => { const activo = document.activeElement; if (!$('#publicaciones').classList.contains('oculto') && !document.querySelector('.pieza details[open]') && !(activo && ['INPUT','TEXTAREA','SELECT'].includes(activo.tagName))) cargar(); }, 20000);
+</script>
+</body>
+</html>

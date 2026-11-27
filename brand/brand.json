@@ -1,0 +1,19 @@
+{
+  "_nota": "Fuente única de la identidad visual. El motor de plantillas (src/render) lee este archivo; cambiar un valor aquí cambia todas las piezas.",
+  "colors": {
+    "tinta":     { "hex": "#0E1A2B", "rgb": [14, 26, 43],    "uso": "Principal. Fondos oscuros, titulares sobre papel." },
+    "papel":     { "hex": "#F4F1EA", "rgb": [244, 241, 234], "uso": "Principal. Fondo claro, texto sobre tinta." },
+    "bermellon": { "hex": "#E4572E", "rgb": [228, 87, 46],   "uso": "Acento único. Cifra clave, filete de firma, énfasis. Máx. ~10 % de la superficie." },
+    "pizarra":   { "hex": "#3D5A80", "rgb": [61, 90, 128],   "uso": "Secundario. Series de datos, antetítulos sobre papel." },
+    "niebla":    { "hex": "#8A94A6", "rgb": [138, 148, 166], "uso": "Secundario. Notas, fuentes, ejes, numeración." },
+    "salvia":    { "hex": "#2A9D8F", "rgb": [42, 157, 143],  "uso": "Secundario. Segunda serie de datos o variación positiva." },
+    "linea":     { "hex": "#D9D4C7", "rgb": [217, 212, 199], "uso": "Filetes y retículas sobre papel." }
+  },
+  "fonts": {
+    "titulares": "Georgia, 'Source Serif 4', 'Times New Roman', serif",
+    "texto": "'Segoe UI', Inter, Helvetica, Arial, sans-serif",
+    "_recomendado": "Sustituir por Source Serif 4 (titulares) e Inter (texto), ambas libres, instalándolas en el sistema y poniéndolas primero en estas listas."
+  },
+  "escala": { "kicker": 26, "titulo": 84, "subtitulo": 38, "cuerpo": 40, "dato": 230, "nota": 24, "firma": 26 },
+  "margen": 84
+}

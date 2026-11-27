@@ -1,0 +1,71 @@
+{
+  "name": "oficina-editorial",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Oficina editorial para LinkedIn: planea, crea (a mano o con Claude), aprueba, publica texto, imágenes, GIF y video, y analiza métricas. Desarrollado por Daniel Contreras.",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node src/cli.js start",
+    "plan": "node src/cli.js plan",
+    "demo": "node src/cli.js demo",
+    "muestras": "node src/cli.js muestras",
+    "informe": "node src/cli.js informe",
+    "test": "node --test",
+    "app": "electron .",
+    "icono": "node scripts/icono.mjs",
+    "dist": "electron-builder --win nsis"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.7.0",
+    "sharp": "^0.35.5"
+  },
+  "devDependencies": {
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0"
+  },
+  "author": {
+    "name": "Daniel Contreras",
+    "email": "dscontreraso@unal.edu.co"
+  },
+  "productName": "Oficina Editorial",
+  "main": "electron/main.js",
+  "build": {
+    "appId": "com.dscontreraso.oficinaeditorial",
+    "productName": "Oficina Editorial",
+    "copyright": "Desarrollado por Daniel Contreras · dscontreraso@unal.edu.co",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "electron/**",
+      "src/**",
+      "brand/brand.json",
+      "build/icon.png",
+      "build/tray.png",
+      ".env.example",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "node_modules/sharp/**",
+      "node_modules/@img/**"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "Oficina Editorial",
+      "artifactName": "Oficina-Editorial-Setup-${version}.${ext}"
+    }
+  }
+}
